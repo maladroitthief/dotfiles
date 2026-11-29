@@ -41,8 +41,8 @@ return {
 			fix = { "DiagnosticError" }, -- FIX: fix
 			warning = { "DiagnosticWarn" }, -- WARN: warning
 			info = { "DiagnosticInfo" }, -- NOTE: note
-			todo = { "DiagnosticHint" }, -- TODO: todo
-			performance = { "DiagnosticOk" }, -- PERF: perf
+			todo = { "DiagnosticError" }, -- TODO: todo
+			performance = { "DiagnosticInfo" }, -- PERF: perf
 		},
 		search = {
 			command = "rg",

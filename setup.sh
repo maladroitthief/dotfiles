@@ -45,6 +45,7 @@ main() {
   ln -sf $(pwd)/.config/zed ~/.config
   ln -sf $(pwd)/.config/opencode ~/.config
   ln -sf $(pwd)/.config/mise ~/.config
+  ln -sf $(pwd)/.config/rex ~/.config
 }
 
 main "$@"
