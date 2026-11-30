@@ -3,6 +3,13 @@ return {
 	lazy = false,
 	dependencies = {
 		{ "smart-splits-nvim/backend-tmux", main = "smart-splits-backend-tmux" },
+		{
+			"rawnly/smart-splits-backend-rex",
+			opts = {
+				-- bin = 'rex',     -- name or path of the rex executable
+				-- timeout = 2000,  -- ms to wait for a rex command
+			},
+		},
 	},
 	opts = {
 		-- buffers to leave alone, see Ignore Lists below
@@ -31,7 +38,7 @@ return {
 		mux = {
 			-- a backend, a list of backends in priority order, or a function returning
 			-- either; see Backends below
-			backend = "smart-splits-backend-tmux",
+			backend = "smart-splits-backend-rex",
 			-- warn when backends are configured but none of them detected
 			warn_if_unusable = true,
 		},
