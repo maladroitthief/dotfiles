@@ -1,0 +1,1 @@
+source <(rex completion zsh)
