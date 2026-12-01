@@ -7,6 +7,7 @@ local rex_prefix = "ctrl+space>"
 rex.bind(rex_prefix .. "ctrl+space", "pane.send_key", { key = "ctrl+space" })
 rex.bind(rex_prefix .. "space", "pane.send_key", { key = "ctrl+space" })
 
+rex.bind(rex_prefix .. "w", "client.palette.toggle")
 rex.bind(rex_prefix .. "r", "client.config.reload")
 
 rex.bind(rex_prefix .. "p", "session.switch")
