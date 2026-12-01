@@ -9,10 +9,4 @@ nvim() {
   fi
 
   nvim-open "$@"
-
-  if [ -n "$TMUX" ] && [ -z "$NVIM" ]; then
-    local pane
-    pane=$(tmux list-panes -s -F '#{pane_id} #{pane_current_command}' | awk '$2=="nvim"{print $1; exit}')
-    [ -n "$pane" ] && tmux switch-client -t "$pane"
-  fi
 }
