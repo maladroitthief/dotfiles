@@ -59,8 +59,42 @@ for key, direction in pairs({ h = 'left', j = 'down', k = 'up', l = 'right' }) d
   end)
 end
 
-rex.bind(rex_prefix .. "l", "navigate.back")
-rex.bind(rex_prefix .. "shift+l", "client.focus_history.reverse", { scope = "session" })
+local last_tab_go_forward = {}
+rex.action{
+  name = "last_tab_toggle",
+  title = "Last Tab",
+  run = function(ctx)
+    local session_id = ctx.session_id or "default"
+    if last_tab_go_forward[session_id] then
+      last_tab_go_forward[session_id] = false
+      rex.client.queue("client.history.forward")
+    else
+      last_tab_go_forward[session_id] = true
+      rex.client.queue("client.history.back")
+    end
+  end,
+}
+
+local last_session_id = nil
+rex.action{
+  name = "last_session_toggle",
+  title = "Last Session",
+  run = function(ctx)
+    if not last_session_id or last_session_id == ctx.session_id then
+      last_session_id = ctx.session_id
+      rex.client.queue("session.previous")
+      return
+    end
+
+    local target = last_session_id
+    last_session_id = ctx.session_id
+    rex.client.queue("session.select", { session_id = target })
+  end,
+}
+
+rex.bind(rex_prefix .. "l", "last_tab_toggle")
+rex.bind(rex_prefix .. "shift+l", "last_session_toggle")
+
 rex.bind(rex_prefix .. "o", "client.history.back")
 rex.bind(rex_prefix .. "i", "client.history.forward")
 rex.bind("ctrl+tab", "client.tab.next")
@@ -68,7 +102,7 @@ rex.bind("ctrl+shift+tab", "client.tab.previous")
 
 rex.bind(rex_prefix .. "f", "client.search")
 
-popup.register("notes", "Notes", { "/usr/local/bin/nvim", "/home/iweller/workspace/notes.md" })
-popup.register("todo", "Todo", { "/home/iweller/.cargo/bin/tuxedo", "/home/iweller/workspace/todo.txt" })
+popup.register("notes", "Open Notes", { "/usr/local/bin/nvim", "/home/iweller/workspace/notes.md" })
+popup.register("todo", "Open Todo", { "/home/iweller/.cargo/bin/tuxedo", "/home/iweller/workspace/todo.txt" })
 rex.bind(rex_prefix .. "n", "notes")
 rex.bind(rex_prefix .. "t", "todo")
